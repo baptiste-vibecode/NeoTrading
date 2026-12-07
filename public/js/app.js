@@ -8,6 +8,7 @@ import { mountMarkets } from './views/markets.js';
 import { mountPortfolio } from './views/portfolio.js';
 import { openSearch } from './views/search.js';
 import { toast, openModal, ICON } from './ui.js';
+import { installTouchIcon } from './icon.js';
 
 const view = $('#view');
 let unmount = null;
@@ -200,3 +201,4 @@ document.addEventListener('keydown', (e) => {
 });
 
 boot();
+installTouchIcon();
