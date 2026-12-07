@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NeoTrading</title>
+  <meta name="description" content="NeoTrading — simulateur de trading en temps réel. Actions, crypto, ETF, indices. Argent fictif, marchés réels." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050506'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23ecebff'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#/trade" aria-label="NeoTrading">
+      <span class="wm-neo">Neo</span><span class="wm-trading">Trading</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#/trade" data-route="trade">Trader</a>
+      <a href="#/markets" data-route="markets">Marchés</a>
+      <a href="#/portfolio" data-route="portfolio">Portefeuille</a>
+    </nav>
+
+    <button class="search-trigger" id="searchTrigger" type="button">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+      <span>Rechercher un actif</span>
+      <kbd>⌘K</kbd>
+    </button>
+
+    <div class="top-right">
+      <div class="equity-pill" id="equityPill" title="Valeur totale du compte">
+        <span class="ep-label">Compte</span>
+        <span class="ep-value num" id="equityValue">—</span>
+        <span class="ep-change num" id="equityChange"></span>
+      </div>
+      <button class="account-btn" id="accountBtn" type="button">
+        <span class="avatar" id="avatar">?</span>
+        <span id="accountLabel">Invité</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="tape" id="tape" aria-label="Bandeau des marchés"><div class="tape-track" id="tapeTrack"></div></div>
+
+  <main id="view" class="view"></main>
+
+  <!-- Recherche -->
+  <div class="overlay" id="searchOverlay" hidden>
+    <div class="palette" role="dialog" aria-label="Recherche">
+      <div class="palette-input">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+        <input id="searchInput" type="text" placeholder="Bitcoin, AAPL, CAC 40, MSCI World…" autocomplete="off" spellcheck="false" />
+        <kbd>Échap</kbd>
+      </div>
+      <div class="palette-filters" id="searchFilters">
+        <button data-f="all" class="on">Tout</button>
+        <button data-f="crypto">Crypto</button>
+        <button data-f="stock">Actions</button>
+        <button data-f="etf">ETF</button>
+        <button data-f="index">Indices</button>
+        <button data-f="fx">Forex &amp; matières</button>
+      </div>
+      <ul class="palette-list" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Modal générique -->
+  <div class="overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modal" role="dialog"></div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

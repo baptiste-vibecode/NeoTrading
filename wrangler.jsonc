@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "neotrading",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  // Les fichiers de /public sont servis par le binding ASSETS ;
+  // /api/* passe par le Worker (proxy des cours Yahoo Finance).
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}
